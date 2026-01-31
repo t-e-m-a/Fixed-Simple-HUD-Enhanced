@@ -47,28 +47,16 @@ public class SimpleHudEnhancedClient implements ClientModInitializer {
 
         KeyBinding toggleHudKeybinding = KeyBindingHelper.registerKeyBinding(toggleHudKey);
 
-        // Initialize previousDebugHudState
-        boolean[] previousDebugHudState = new boolean[]{false};
-
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
-            // Detect changes in shouldShowDebugHud state
-            boolean currentDebugHudState = MinecraftClient.getInstance().getDebugHud().shouldShowDebugHud();
+            
+            //deleted debug state check
             SimpleHudEnhancedConfig config = this.configHolder.getConfig();
+            config.uiConfig.toggleSimpleHUDEnhanced = true;
+            ////deleted debug state check
 
-            if (currentDebugHudState != previousDebugHudState[0]) {
-                if (currentDebugHudState) {
-                    config.uiConfig.toggleSimpleHUDEnhanced = false; // Disable HUD when debug HUD is shown
-                } else if (!config.uiConfig.toggleSimpleHUDEnhanced) {
-                    config.uiConfig.toggleSimpleHUDEnhanced = true; // Re-enable HUD when debug HUD is hidden
-                }
-                AutoConfig.getConfigHolder(SimpleHudEnhancedConfig.class).save();
-            }
-
-            // Update the previous state for the next tick
-            previousDebugHudState[0] = currentDebugHudState;
-
+            
             if (toggleHudKeybinding.wasPressed()) {
                 String chatMessage = "key.simplehudenhanced.toggle_hud.chat_message.on";
                 if (config.uiConfig.toggleSimpleHUDEnhanced) {
